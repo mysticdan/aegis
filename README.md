@@ -64,7 +64,7 @@ behavior such as `fork()`, process groups, signals, and `setrlimit()`.
 
 Build requirements:
 
-- CMake 3.20 or newer.
+- CMake 3.21 or newer.
 - A compiler with C23 support.
 - cJSON development files.
 - libcurl development files.
@@ -178,6 +178,9 @@ cmake -S . -B build \
 ```
 
 ## Test
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the GCC and Clang CI matrix and
+the commands to reproduce all four build and test jobs.
 
 Run the complete normal test suite:
 

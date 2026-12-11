@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.21)
 
 project(aegis
     VERSION 0.1.0
@@ -158,6 +158,7 @@ set(AEGIS_CLI_SOURCES
 # ---------------------------------------------------------------------------
 add_library(aegis_config STATIC ${AEGIS_CONFIG_SOURCES})
 target_include_directories(aegis_config PUBLIC include)
+target_link_libraries(aegis_config PRIVATE cjson)
 aegis_apply_compiler_flags(aegis_config)
 
 add_library(aegis_tools STATIC ${AEGIS_TOOLS_SOURCES})
