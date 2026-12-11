@@ -17,7 +17,7 @@ Aegis is a C23, security-first agent harness and eventual persistent swarm runti
 
 ## Repository engineering skills
 
-Development skills live in .agents/skills/; see docs/agent-skills.md for task selection and docs/agent-skill-evals.md for evaluation. For each task, choose one primary skill and add a companion only if needed. If automatic discovery is unavailable, read the selected SKILL.md explicitly. For BASE-01 use release-verification; use root-cause-investigation for actual failures. Do not load all skills or treat them as permission grants. These are not the Aegis runtime skill subsystem, and they do not authorize extra backlog work.
+Development skills live in .agents/skills/; see docs/agent-skills.md for task selection and docs/agent-skill-evals.md for evaluation. For each task, choose one primary skill and add a companion only if needed. If automatic discovery is unavailable, read the selected SKILL.md explicitly. Follow docs/codex-workflow.md for backlog-specific skill routing and implementation/review/repair handoffs. For BASE-01 use release-verification; use root-cause-investigation for actual failures. Record skill path and revision, actual use and native activation only if observable; manual reading is a valid fallback. Do not modify skill instructions during a product task to bypass checks. Do not load all skills or treat them as permission grants. These are not the Aegis runtime skill subsystem, and they do not authorize extra backlog work.
 
 ## Build and verify
 
@@ -34,7 +34,7 @@ Use supported GCC and Clang versions with C23 support and clean separate build d
 
 ## Handoff and review
 
-Implementation agent: return task ID, base/head SHA, changed files, design decisions, commands/results, skipped checks, security implications, residual risks, and acceptance criteria evidence. Update backlog status only with evidence; implementation complete is not independently verified.
+Implementation agent: return task ID, base/head SHA, changed files, design decisions, skill-use report, commands/results, skipped checks, security implications, residual risks, and per-criterion PASS/FAIL/BLOCKED/NOT RUN/PENDING evidence. Update backlog status only with evidence; implementation complete is not independently verified.
 
 Reviewer (ChatGPT or another independent reviewer): inspect exact PR diff and source, validate acceptance criteria and CI, identify regressions and security/reliability findings with file/line evidence. Owner decides merge. After merge, record merged SHA and evidence before next dependent work. Do not self-approve or imply review happened.
 

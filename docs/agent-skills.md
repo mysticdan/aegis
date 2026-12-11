@@ -4,6 +4,8 @@ These repository-scoped, instruction-only skills assist Codex and other compatib
 
 ## Selection
 
+See [Codex collaboration protocol](codex-workflow.md) for full backlog routing, short task prompts, task sizing and evidence handoff. The table below is a quick reference for the initial engineering/security phase.
+
 Use one primary skill and at most one relevant companion by default; additional skills require a concrete reason. Do not preload every body. Explicitly select the named skill or ask the agent to read .agents/skills/<name>/SKILL.md if discovery is unavailable. Codex documents repo-local discovery under .agents/skills; confirm actual activation in the Cloud/client environment, not just file presence. Check the current branch and avoid ambiguous same-name global skills.
 
 | Work | Primary | Optional companion |

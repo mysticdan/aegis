@@ -176,3 +176,7 @@ These are design inspirations and primary documentation; they are not proof of A
 - WhatsApp Business policy: https://business.whatsapp.com/policy
 
 Build the agent you can trust before building the swarm you can scale.
+
+## Collaboration refinement — skill-assisted delivery
+
+The nine repository engineering skills under `.agents/skills/` are now part of the development process, not product features. Use [Codex collaboration protocol](codex-workflow.md) for per-task skill routing, independent review, scoped remediation and exact-revision evidence. The architecture, milestone order, release gates and HAR-04 runtime skills scope remain unchanged. Skill presence does not establish activation or efficacy; evaluate with [the controlled pilot protocol](agent-skill-evals.md) only with owner-approved resources. GitHub is the shared handoff; owner launches Codex tasks and authorizes merges.

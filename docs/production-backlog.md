@@ -6,6 +6,8 @@ Authoritative design: [production plan](production-plan.md). All entries below s
 
 Status: PLANNED. Prerequisite: planning commit on master. No other implementation is authorized by this task.
 
+Skill routing: `release-verification` primary; `root-cause-investigation` only for actual failures. See [Codex collaboration protocol](codex-workflow.md) for all task IDs. Confirm the selected skill exists on the checked-out revision; read its SKILL.md explicitly if native discovery is unavailable. Report skill use and evidence without assuming activation.
+
 Goal: restore trustworthy, credential-free build/test CI for current C23 source. Start from latest master, verify tree and CMake targets. Inspect historical CI where useful, but do not assume it still works.
 
 Scope:
@@ -80,10 +82,12 @@ PR:
 Scope and non-goals:
 Changed files and decisions:
 Acceptance criteria and evidence:
+Skills: name, path/revision, read/used, activation observed or unknown:
+Acceptance gate status (PASS/FAIL/BLOCKED/NOT RUN/PENDING) and evidence per criterion:
 Exact test commands / results / not run:
 Security impact / unresolved findings:
 Review decision and next task:
 
 ## Codex kickoff
 
-Read AGENTS.md, docs/production-plan.md, and this backlog. Implement BASE-01 only, starting from the latest master. Produce a reviewable PR; preserve existing behavior and security constraints. Run applicable tests, report evidence and blockers, and stop after the scoped task. Do not implement subsequent tasks, merge, choose a license, or tag a release.
+Read AGENTS.md, the relevant sections of docs/production-plan.md, this backlog and docs/codex-workflow.md. Implement BASE-01 only, starting from the latest master. Use release-verification, with root-cause-investigation only for actual failures. Produce a reviewable PR; preserve existing behavior and security constraints. Run applicable tests, report evidence and blockers, and stop after the scoped task. Do not implement subsequent tasks, merge, choose a license, or tag a release.
