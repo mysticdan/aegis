@@ -15,6 +15,10 @@ Aegis is a C23, security-first agent harness and eventual persistent swarm runti
 - Use mock provider and temporary isolated fixtures; live API tests only with explicit opt-in. Do not install or execute untrusted remote scripts, change host security settings or perform destructive operations on real systems.
 - Do not disable failing tests, warnings, sanitizer instrumentation or security checks merely to pass CI. Never claim unrun checks passed.
 
+## Repository engineering skills
+
+Development skills live in .agents/skills/; see docs/agent-skills.md for task selection and docs/agent-skill-evals.md for evaluation. For each task, choose one primary skill and add a companion only if needed. If automatic discovery is unavailable, read the selected SKILL.md explicitly. For BASE-01 use release-verification; use root-cause-investigation for actual failures. Do not load all skills or treat them as permission grants. These are not the Aegis runtime skill subsystem, and they do not authorize extra backlog work.
+
 ## Build and verify
 
 Read CMakeLists.txt and README for current dependencies, flags and targets. For applicable work run:
