@@ -1,0 +1,75 @@
+name: Aegis CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: ${{ matrix.compiler }} / ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc-14, clang-19]
+        mode: [Release, Debug ASan+UBSan]
+        include:
+          - compiler: gcc-14
+            packages: gcc-14
+          - compiler: clang-19
+            packages: clang-19 libclang-rt-19-dev
+          - mode: Release
+            build_type: Release
+            sanitizers: "OFF"
+          - mode: Debug ASan+UBSan
+            build_type: Debug
+            sanitizers: "ON"
+    env:
+      CC: ${{ matrix.compiler }}
+      LC_ALL: C.UTF-8
+      PYTHONOPTIMIZE: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies and record versions
+        env:
+          COMPILER_PACKAGES: ${{ matrix.packages }}
+        run: |
+          read -r -a compiler_packages <<< "$COMPILER_PACKAGES"
+          packages=(make cmake pkg-config libcjson-dev libcurl4-openssl-dev libsqlite3-dev python3)
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends "${packages[@]}" "${compiler_packages[@]}"
+          cat /etc/os-release
+          "$CC" --version
+          cmake --version
+          python3 --version
+          dpkg-query -W "${packages[@]}" "${compiler_packages[@]}"
+
+      - name: Configure
+        env:
+          BUILD_TYPE: ${{ matrix.build_type }}
+          SANITIZERS: ${{ matrix.sanitizers }}
+        run: |
+          cmake -S . -B build-ci -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
+            -DBUILD_TESTING=ON -DAEGIS_BUILD_APP=ON -DAEGIS_ENABLE_HARDENING=ON \
+            -DAEGIS_ENABLE_SANITIZERS="$SANITIZERS"
+
+      - name: Build
+        run: cmake --build build-ci --parallel 2
+
+      - name: Test
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: ctest --test-dir build-ci --output-on-failure --no-tests=error --timeout 120
