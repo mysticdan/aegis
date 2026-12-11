@@ -1,5 +1,7 @@
 # Aegis Roadmap
 
+> Forward planning now follows the [Production Engineering Master Plan](production-plan.md) and [ordered implementation backlog](production-backlog.md). This original roadmap is retained for baseline context and detailed technical notes; where future priorities differ, the production plan governs. Planned features are not implementation claims.
+
 ## 1. Status
 
 The current source tree reports version `0.1.0`. The major runtime path is
